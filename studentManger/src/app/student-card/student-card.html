@@ -1,0 +1,29 @@
+<div class="student-card" *ngIf="student" [ngClass]="{'selected': isSelected}" (click)="selectStudent()">
+  <!-- Badge de statut -->
+  <div class="student-status"></div>
+
+  <!-- Avatar de l'étudiant -->
+  <div class="student-avatar">
+    {{ student.name.charAt(0).toUpperCase() }}
+  </div>
+
+  <!-- Informations de l'étudiant -->
+  <div class="student-info">
+    <h3 class="student-name">{{ student.name }}</h3>
+    <div class="student-email">{{ student.email }}</div>
+    <div class="student-age">{{ student.promo }}</div>
+
+    <!-- Actions -->
+    <div class="student-actions">
+      <button class="action-btn btn-view" (click)="selectStudent(); $event.stopPropagation()">Voir</button>
+      <button class="action-btn btn-edit" (click)="$event.stopPropagation()">Modifier</button>
+      <button class="action-btn btn-delete" (click)="deleteStudent($event)">Supprimer</button>
+    </div>
+  </div>
+</div>
+
+<div *ngIf="!student" class="student-card">
+  <div class="student-info">
+    <p>Aucun étudiant</p>
+  </div>
+</div>

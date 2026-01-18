@@ -1,0 +1,599 @@
+/* ========================================
+   🎨 VARIABLES CSS POUR LES THÈMES
+======================================== */
+
+/* Reset box-sizing pour tous les éléments */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+:root {
+  /* Couleurs Féminines (Rose) */
+  --color-feminin-primary: #ec4899;
+  --color-feminin-light: #fce7f3;
+  --color-feminin-dark: #be185d;
+  --color-feminin-gradient: linear-gradient(135deg, #ec4899, #f97316);
+  
+  /* Couleurs Masculines (Bleu) */
+  --color-masculin-primary: #3b82f6;
+  --color-masculin-light: #dbeafe;
+  --color-masculin-dark: #1e40af;
+  --color-masculin-gradient: linear-gradient(135deg, #3b82f6, #06b6d4);
+  
+  /* Couleurs Neutres */
+  --color-neutre: #6b7280;
+  --color-neutre-light: #f3f4f6;
+  
+  /* Backgrounds dynamiques */
+  --bg-gradient-base: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  --bg-gradient-feminin: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+  --bg-gradient-masculin: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+}
+
+/* ========================================
+   🌈 CONTAINER PRINCIPAL - BACKGROUND DYNAMIQUE
+======================================== */
+.container {
+  min-height: 100vh;
+  padding: 2rem;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: var(--bg-gradient-base);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+  transition: all 0.6s ease;
+  position: relative;
+  overflow-x: hidden;
+}
+
+/* Animation du background */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Thème Masculin (Bleu) */
+.container.theme-masculin {
+  background: var(--bg-gradient-masculin);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* Thème Féminin (Rose) */
+.container.theme-feminin {
+  background: var(--bg-gradient-feminin);
+  background-size: 400% 400%;
+  animation: gradientShift 15s ease infinite;
+}
+
+/* Effet de particules flottantes */
+.container::before {
+  content: '';
+  position: absolute;
+  width: 200%;
+  height: 200%;
+  top: -50%;
+  left: -50%;
+  background-image: 
+    radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px),
+    radial-gradient(circle, rgba(255,255,255,0.1) 1px, transparent 1px);
+  background-size: 50px 50px, 80px 80px;
+  background-position: 0 0, 40px 40px;
+  animation: particleFloat 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes particleFloat {
+  0% { transform: translate(0, 0) rotate(0deg); }
+  100% { transform: translate(50px, 50px) rotate(360deg); }
+}
+
+/* ========================================
+   📋 EN-TÊTE
+======================================== */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+  position: relative;
+  z-index: 1;
+}
+
+.title {
+  font-size: 3rem;
+  font-weight: 800;
+  color: rgb(202, 196, 196);
+  margin: 0;
+  text-shadow: 0 4px 6px rgba(0,0,0,0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.icon-title {
+  font-size: 3.5rem;
+  display: inline-block;
+  animation: bounce 2s infinite;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+
+.subtitle {
+  font-size: 1rem;
+  font-weight: 400;
+  color: rgba(255,255,255,0.9);
+  font-style: italic;
+  text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* ========================================
+   🔍 CARTE DE RECHERCHE
+======================================== */
+.search-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
+  box-sizing: border-box;
+}
+
+.search-wrapper h2 {
+  font-size: 1.8rem;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+}
+
+.input-container {
+  position: relative;
+  margin-bottom: 1rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.search-icon {
+  position: absolute;
+  left: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 1.5rem;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.search-input {
+  width: 100%;
+  padding: 1.2rem 3.5rem;
+  font-size: 1.1rem;
+  border: 3px solid #e5e7eb;
+  border-radius: 15px;
+  outline: none;
+  transition: all 0.3s ease;
+  background: white;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  border-color: var(--color-masculin-primary);
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+  transform: translateY(-2px);
+}
+
+.theme-feminin .search-input:focus {
+  border-color: var(--color-feminin-primary);
+  box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.1);
+}
+
+.search-input.loading {
+  border-color: #fbbf24;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}
+
+.spinner {
+  position: absolute;
+  right: 1.2rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border: 3px solid #e5e7eb;
+  border-top-color: var(--color-masculin-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: translateY(-50%) rotate(360deg); }
+}
+
+.helper-text {
+  color: #6b7280;
+  font-size: 0.95rem;
+  text-align: center;
+  margin: 1rem 0 0;
+}
+
+.error-message {
+  background: #fef2f2;
+  color: #dc2626;
+  padding: 1rem;
+  border-radius: 10px;
+  border-left: 4px solid #dc2626;
+  margin-top: 1rem;
+  font-weight: 500;
+}
+
+/* ========================================
+   📊 CARTE DES RÉSULTATS
+======================================== */
+.result-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2.5rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
+  animation: slideUp 0.5s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result-header {
+  text-align: center;
+  margin-bottom: 2rem;
+}
+
+.result-title {
+  font-size: 2rem;
+  font-style: var(--color-masculin-dark);
+  color: #000000;
+  font-weight: 700;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+/* ========================================
+   📈 GRILLE DE STATISTIQUES
+======================================== */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.stat-box {
+  background: rgb(248, 246, 246);
+  padding: 1.5rem;
+  border-radius: 15px;
+  border: 3px solid #e5e7eb;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  transition: all 0.3s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.stat-icon {
+  font-size: 2.5rem;
+  line-height: 1;
+}
+
+.stat-content {
+  flex: 1;
+}
+
+.stat-label {
+  font-size: 0.85rem;
+  color: #090a0a;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 0.3rem;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #000000;
+}
+
+/* ========================================
+   📊 BARRE DE PROGRESSION
+======================================== */
+.progress-section {
+  margin-top: 2rem;
+}
+
+.progress-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.8rem;
+  color: #374151;
+  font-weight: 600;
+}
+
+.progress-percent {
+  font-size: 1.2rem;
+  font-weight: 700;
+}
+
+.progress-bar-container {
+  height: 30px;
+  background: #e5e7eb;
+  border-radius: 15px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  transition: width 0.8s ease;
+  position: relative;
+  border-radius: 15px;
+  background: var(--color-masculin-primary);
+}
+
+.progress-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background-image: linear-gradient(
+    45deg,
+    rgba(255,255,255,.2) 25%,
+    transparent 25%,
+    transparent 50%,
+    rgba(255,255,255,.2) 50%,
+    rgba(255,255,255,.2) 75%,
+    transparent 75%,
+    transparent
+  );
+  background-size: 30px 30px;
+  animation: progressAnimation 1s linear infinite;
+}
+
+@keyframes progressAnimation {
+  0% { background-position: 0 0; }
+  100% { background-position: 30px 30px; }
+}
+
+.progress-footer {
+  margin-top: 0.8rem;
+  text-align: center;
+}
+
+.progress-info {
+  color: #6b7280;
+  font-size: 0.9rem;
+  font-style: italic;
+}
+
+/* ========================================
+   📜 HISTORIQUE DES RECHERCHES
+======================================== */
+.history-card {
+  background: rgba(255, 255, 255, 0.95);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+  max-width: 700px;
+  margin: 0 auto 2rem;
+  backdrop-filter: blur(10px);
+  position: relative;
+  z-index: 1;
+}
+
+.history-title {
+  font-size: 1.5rem;
+  color: #1f2937;
+  margin-bottom: 1.5rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+.history-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.history-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem;
+  background: white;
+  border-radius: 12px;
+  border-left: 5px solid;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.history-item:hover {
+  transform: translateX(10px);
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.history-icon {
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.history-content {
+  flex: 1;
+}
+
+.history-name {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.2rem;
+}
+
+.history-info {
+  font-size: 0.9rem;
+  color: #6b7280;
+}
+
+.history-badge {
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  color: white;
+  font-weight: 700;
+  font-size: 0.9rem;
+}
+
+/* ========================================
+   🎯 BOUTONS ET ACTIONS
+======================================== */
+.actions {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.btn-reset {
+  background: rgba(255, 255, 255, 0.95);
+  color: #dc2626;
+  border: 3px solid #dc2626;
+  padding: 1rem 2rem;
+  border-radius: 15px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+}
+
+.btn-reset:hover {
+  background: #dc2626;
+  color: white;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(220, 38, 38, 0.4);
+}
+
+.btn-icon {
+  font-size: 1.3rem;
+  display: inline-block;
+  transition: transform 0.3s ease;
+}
+
+.btn-reset:hover .btn-icon {
+  transform: rotate(180deg);
+}
+
+/* ========================================
+   📱 RESPONSIVE
+======================================== */
+@media (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+  
+  .title {
+    font-size: 2rem;
+  }
+  
+  .icon-title {
+    font-size: 2.5rem;
+  }
+  
+  .search-card,
+  .result-card,
+  .history-card {
+    padding: 1.5rem;
+  }
+  
+  .stats-grid {
+    grid-template-columns: 1fr;
+    font-style: var(--color-masculin-dark);
+  }
+  
+  .stat-box {
+    padding: 1rem;
+  }
+  
+  .result-title {
+    font-style: var(--color-masculin-dark);
+    font-size: 1.5rem;
+  }
+}
+
+/* ========================================
+   *✨ ANIMATIONS SUPPLÉMENTAIRES
+======================================== */
+.container.theme-feminin .result-title,
+.container.theme-feminin .history-name,
+.container.theme-feminin .stat-value {
+  background: var(--color-feminin-gradient);
+  -webkit-background-clip: text;
+  /* -webkit-text-fill-color: transparent; */
+  background-clip: text;
+}
+
+.container.theme-masculin .result-title,
+.container.theme-masculin .history-name,
+.container.theme-masculin .stat-value {
+  background: var(--color-masculin-gradient);
+  -webkit-background-clip: text;
+  /* -webkit-text-fill-color: transparent; */
+  background-clip: text;
+}
+
+/* Animation d'entrée pour les cartes */
+.search-card,
+.result-card,
+.history-card {
+  animation: fadeInScale 0.6s ease;
+}
+
+@keyframes fadeInScale {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}

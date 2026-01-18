@@ -1,0 +1,97 @@
+<div class="detail-container" *ngIf="student">
+  <div class="detail-card">
+    <!-- En-tête avec dégradé -->
+    <div class="detail-header">
+      <div class="header-content">
+        <!-- Avatar -->
+        <div class="detail-avatar">
+          {{ student.name.charAt(0).toUpperCase() }}
+        </div>
+
+        <!-- Informations principales -->
+        <div class="header-info">
+          <h1 class="detail-name">{{ student.name }}</h1>
+          <div class="detail-subtitle">{{ student.email }}</div>
+          
+          <!-- Badges -->
+          <div class="detail-badges">
+            <span class="badge">🎓 {{ student.promo }}</span>
+            <span class="badge">⭐ Actif</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Corps du détail -->
+    <div class="detail-body">
+      <!-- Section informations personnelles -->
+      <div class="info-section">
+        <h3 class="section-title">
+          <span class="section-icon">👤</span>
+          Informations Personnelles
+        </h3>
+        <div class="info-grid" *ngIf="!editMode">
+          <div class="info-item">
+            <div class="info-label">Nom Complet</div>
+            <div class="info-value">{{ student.name }}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Email</div>
+            <div class="info-value">{{ student.email }}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">Promotion</div>
+            <div class="info-value">{{ student.promo }}</div>
+          </div>
+          <div class="info-item">
+            <div class="info-label">ID</div>
+            <div class="info-value">#{{ student.id }}</div>
+          </div>
+        </div>
+
+        <!-- Mode édition -->
+        <div class="info-grid" *ngIf="editMode">
+          <div class="info-item">
+            <div class="info-label">Nom Complet</div>
+            <input type="text" class="form-input" [(ngModel)]="student.name">
+          </div>
+          <div class="info-item">
+            <div class="info-label">Email</div>
+            <input type="email" class="form-input" [(ngModel)]="student.email">
+          </div>
+          <div class="info-item">
+            <div class="info-label">Promotion</div>
+            <select class="form-input" [(ngModel)]="student.promo">
+              <option value="3A">3ème année</option>
+              <option value="4A">4ème année</option>
+              <option value="Licence">Licence</option>
+              <option value="Master">Master</option>
+            </select>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Actions -->
+    <div class="detail-actions">
+      <button class="action-btn btn-edit" (click)="toggleEdit()">
+        {{ editMode ? 'Sauvegarder' : 'Modifier' }}
+      </button>
+      <button class="action-btn btn-back" (click)="editMode = false" *ngIf="editMode">
+        Annuler
+      </button>
+    </div>
+  </div>
+</div>
+
+<div class="detail-container" *ngIf="!student">
+  <div class="detail-card">
+    <div class="detail-body">
+      <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h3 class="empty-title">Aucun étudiant sélectionné</h3>
+        <p class="empty-message">Sélectionnez un étudiant pour voir ses détails</p>
+      </div>
+    </div>
+  </div>
+</div>

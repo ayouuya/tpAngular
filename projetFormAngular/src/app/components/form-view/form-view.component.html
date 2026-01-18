@@ -1,0 +1,98 @@
+<div class="form-view-container">
+  <!-- Formulaire non trouvé -->
+  <div *ngIf="!form" class="error-message">
+    <h2>❌ Formulaire introuvable</h2>
+    <p>Le formulaire demandé n'existe pas.</p>
+  </div>
+
+  <!-- Affichage du formulaire -->
+  <div *ngIf="form && !submitted" class="form-content">
+    <header class="form-header">
+      <h1>{{ form.title }}</h1>
+      <p class="form-description">{{ form.description }}</p>
+    </header>
+
+    <form (ngSubmit)="submitForm()" class="user-form">
+      <!-- Parcourir tous les champs -->
+      <div *ngFor="let field of form.fields" class="form-field">
+        <label [for]="field.id">
+          {{ field.label }}
+          <span *ngIf="field.required" class="required-star">*</span>
+        </label>
+
+        <!-- Champ texte -->
+        <input 
+          *ngIf="field.type === 'text'"
+          [id]="field.id"
+          type="text" 
+          [(ngModel)]="answers[field.id]"
+          [name]="field.id"
+          [required]="field.required"
+          class="input-field"
+        >
+
+        <!-- Champ email -->
+        <input 
+          *ngIf="field.type === 'email'"
+          [id]="field.id"
+          type="email" 
+          [(ngModel)]="answers[field.id]"
+          [name]="field.id"
+          [required]="field.required"
+          class="input-field"
+        >
+
+        <!-- Champ date -->
+        <input 
+          *ngIf="field.type === 'date'"
+          [id]="field.id"
+          type="date" 
+          [(ngModel)]="answers[field.id]"
+          [name]="field.id"
+          [required]="field.required"
+          class="input-field"
+        >
+
+        <!-- Champ textarea -->
+        <textarea 
+          *ngIf="field.type === 'textarea'"
+          [id]="field.id"
+          [(ngModel)]="answers[field.id]"
+          [name]="field.id"
+          [required]="field.required"
+          class="input-field"
+          rows="4"
+        ></textarea>
+
+        <!-- Champ select -->
+        <select 
+          *ngIf="field.type === 'select'"
+          [id]="field.id"
+          [(ngModel)]="answers[field.id]"
+          [name]="field.id"
+          [required]="field.required"
+          class="input-field"
+        >
+          <option value="">-- Choisissez une option --</option>
+          <option *ngFor="let option of field.options" [value]="option">
+            {{ option }}
+          </option>
+        </select>
+      </div>
+
+      <button type="submit" class="btn-submit">
+        ✅ Envoyer le formulaire
+      </button>
+    </form>
+  </div>
+
+  <!-- Message de confirmation -->
+  <div *ngIf="submitted" class="success-message">
+    <div class="success-icon">✅</div>
+    <h2>Merci !</h2>
+    <p>Votre réponse a été enregistrée avec succès.</p>
+    <button class="btn-secondary" (click)="resetForm()">
+      Remplir à nouveau
+    </button>
+  </div>
+</div>

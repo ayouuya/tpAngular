@@ -1,0 +1,26 @@
+<div class="student-list-container">
+  <!-- En-tête de la liste -->
+  <div class="list-header">
+    <h2 class="list-title">Nos Étudiants</h2>
+    <div class="list-count">{{ students.length }} Étudiants Inscrits</div>
+  </div>
+
+  <!-- Grille des cartes étudiants -->
+  <div class="students-grid" *ngIf="students.length > 0">
+    <app-student-card
+      *ngFor="let student of students"
+      [student]="student"
+      [isSelected]="student.id === selectedStudentId"
+      (selected)="onStudentSelected($event)"
+      (deleted)="onStudentDeleted($event)">
+    </app-student-card>
+  </div>
+
+  <!-- État vide (à afficher quand il n'y a pas d'étudiants) -->
+  <div class="empty-state" *ngIf="students.length === 0">
+    <div class="empty-icon">🎓</div>
+    <h3 class="empty-title">Aucun étudiant trouvé</h3>
+    <p class="empty-message">Commencez par ajouter votre premier étudiant</p>
+    <button class="empty-action">Ajouter un étudiant</button>
+  </div>
+</div>

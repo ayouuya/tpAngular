@@ -1,0 +1,394 @@
+/* ============================================
+   STATS COMPONENT - STATISTIQUES 3D
+   ============================================ */
+
+:host {
+  display: block;
+  margin-bottom: var(--spacing-xl);
+  perspective: 1500px;
+}
+
+.stats-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: var(--spacing-lg);
+  animation: fadeIn 0.8s ease-out;
+}
+
+/* Carte statistique */
+.stat-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(30px);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: all var(--transition-medium);
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+  cursor: pointer;
+}
+
+.stat-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(circle at top right, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+}
+
+.stat-card:hover {
+  transform: translateY(-12px) rotateX(5deg);
+  box-shadow: 0 25px 70px rgba(0, 0, 0, 0.2);
+}
+
+.stat-card:hover::before {
+  opacity: 1;
+}
+
+/* Variantes de couleur */
+.stat-card.primary {
+  border-top: 5px solid;
+  border-image: var(--primary-gradient) 1;
+}
+
+.stat-card.primary .stat-icon-wrapper {
+  background: var(--primary-gradient);
+  box-shadow: 0 8px 24px rgba(102, 126, 234, 0.4);
+}
+
+.stat-card.success {
+  border-top: 5px solid;
+  border-image: var(--success-gradient) 1;
+}
+
+.stat-card.success .stat-icon-wrapper {
+  background: var(--success-gradient);
+  box-shadow: 0 8px 24px rgba(79, 172, 254, 0.4);
+}
+
+.stat-card.warning {
+  border-top: 5px solid;
+  border-image: linear-gradient(135deg, #ffd93d 0%, #ff9a3d 100%) 1;
+}
+
+.stat-card.warning .stat-icon-wrapper {
+  background: linear-gradient(135deg, #ffd93d 0%, #ff9a3d 100%);
+  box-shadow: 0 8px 24px rgba(255, 217, 61, 0.4);
+}
+
+.stat-card.danger {
+  border-top: 5px solid;
+  border-image: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%) 1;
+}
+
+.stat-card.danger .stat-icon-wrapper {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  box-shadow: 0 8px 24px rgba(255, 107, 107, 0.4);
+}
+
+/* En-tête de la carte */
+.stat-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--spacing-md);
+  position: relative;
+  z-index: 1;
+}
+
+.stat-info {
+  flex: 1;
+}
+
+.stat-label {
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: var(--spacing-xs);
+  transition: all var(--transition-fast);
+}
+
+.stat-card:hover .stat-label {
+  color: var(--text-primary);
+  transform: translateX(5px);
+}
+
+.stat-value {
+  font-size: 2.8rem;
+  font-weight: 800;
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+  margin-bottom: var(--spacing-xs);
+  transition: all var(--transition-medium);
+  position: relative;
+}
+
+.stat-card:hover .stat-value {
+  transform: scale(1.1) translateZ(20px);
+}
+
+/* Icône de la statistique */
+.stat-icon-wrapper {
+  width: 70px;
+  height: 70px;
+  border-radius: var(--radius-md);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-medium);
+  position: relative;
+  transform-style: preserve-3d;
+}
+
+.stat-icon-wrapper::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: var(--radius-md);
+  background: inherit;
+  filter: blur(15px);
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+  z-index: -1;
+}
+
+.stat-card:hover .stat-icon-wrapper {
+  transform: scale(1.15) rotateY(15deg) translateZ(30px);
+}
+
+.stat-card:hover .stat-icon-wrapper::before {
+  opacity: 0.8;
+}
+
+.stat-icon {
+  font-size: 2.2rem;
+  filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.2));
+  transition: all var(--transition-medium);
+}
+
+.stat-card:hover .stat-icon {
+  transform: rotate(10deg) scale(1.1);
+}
+
+/* Changement en pourcentage */
+.stat-change {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: all var(--transition-medium);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+}
+
+.stat-change.positive {
+  background: linear-gradient(135deg, rgba(79, 172, 254, 0.15) 0%, rgba(0, 242, 254, 0.15) 100%);
+  color: #00a8cc;
+  border: 1px solid rgba(0, 242, 254, 0.3);
+}
+
+.stat-change.positive::before {
+  content: '↗';
+  font-size: 1.2rem;
+}
+
+.stat-change.negative {
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.15) 0%, rgba(238, 90, 111, 0.15) 100%);
+  color: #ee5a6f;
+  border: 1px solid rgba(255, 107, 107, 0.3);
+}
+
+.stat-change.negative::before {
+  content: '↘';
+  font-size: 1.2rem;
+}
+
+.stat-change.neutral {
+  background: rgba(160, 174, 192, 0.15);
+  color: var(--text-secondary);
+  border: 1px solid rgba(160, 174, 192, 0.3);
+}
+
+.stat-change.neutral::before {
+  content: '→';
+  font-size: 1.2rem;
+}
+
+.stat-card:hover .stat-change {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Barre de progression */
+.stat-progress {
+  margin-top: var(--spacing-md);
+  position: relative;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.progress-bar-container {
+  height: 8px;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 10px;
+  overflow: hidden;
+  position: relative;
+}
+
+.progress-bar-fill {
+  height: 100%;
+  background: var(--primary-gradient);
+  border-radius: 10px;
+  transition: width 1s cubic-bezier(0.4, 0, 0.2, 1);
+  position: relative;
+  box-shadow: 0 0 10px rgba(102, 126, 234, 0.5);
+}
+
+.progress-bar-fill::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  animation: shimmer 2s infinite;
+}
+
+@keyframes shimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Détails supplémentaires */
+.stat-details {
+  margin-top: var(--spacing-md);
+  padding-top: var(--spacing-md);
+  border-top: 1px solid rgba(102, 126, 234, 0.1);
+}
+
+.detail-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 0;
+  font-size: 0.9rem;
+  transition: all var(--transition-fast);
+}
+
+.detail-item:hover {
+  padding-left: 8px;
+  color: var(--primary-color);
+}
+
+.detail-label {
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.detail-value {
+  color: var(--text-primary);
+  font-weight: 700;
+}
+
+/* Animation d'entrée progressive */
+.stat-card {
+  animation: cardEntrance 0.8s cubic-bezier(0.4, 0, 0.2, 1) backwards;
+}
+
+.stats-container > .stat-card:nth-child(1) { animation-delay: 0.1s; }
+.stats-container > .stat-card:nth-child(2) { animation-delay: 0.2s; }
+.stats-container > .stat-card:nth-child(3) { animation-delay: 0.3s; }
+.stats-container > .stat-card:nth-child(4) { animation-delay: 0.4s; }
+.stats-container > .stat-card:nth-child(5) { animation-delay: 0.5s; }
+.stats-container > .stat-card:nth-child(6) { animation-delay: 0.6s; }
+
+@keyframes cardEntrance {
+  from {
+    opacity: 0;
+    transform: translateY(40px) rotateX(-15deg) scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0) scale(1);
+  }
+}
+
+/* Effet de brillance */
+.stat-card::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  right: -50%;
+  width: 200%;
+  height: 200%;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.3) 50%, transparent 70%);
+  transform: rotate(45deg);
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+}
+
+.stat-card:hover::after {
+  animation: shine 1.5s ease-in-out;
+}
+
+@keyframes shine {
+  0% {
+    opacity: 0;
+    transform: translateX(-100%) rotate(45deg);
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(100%) rotate(45deg);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .stats-container {
+    grid-template-columns: 1fr;
+    gap: var(--spacing-md);
+  }
+  
+  .stat-value {
+    font-size: 2.2rem;
+  }
+  
+  .stat-icon-wrapper {
+    width: 60px;
+    height: 60px;
+  }
+  
+  .stat-icon {
+    font-size: 1.8rem;
+  }
+}
+
+@media (min-width: 1200px) {
+  .stats-container {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

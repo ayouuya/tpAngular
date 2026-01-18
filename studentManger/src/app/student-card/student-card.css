@@ -1,0 +1,295 @@
+/* ============================================
+   STUDENT CARD - CARTE ÉTUDIANT 3D
+   ============================================ */
+
+:host {
+  display: block;
+  perspective: 1500px;
+}
+
+.student-card {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: var(--radius-lg);
+  padding: var(--spacing-lg);
+  position: relative;
+  overflow: hidden;
+  transform-style: preserve-3d;
+  transition: all var(--transition-medium);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 
+    0 10px 40px rgba(0, 0, 0, 0.1),
+    0 0 0 1px rgba(255, 255, 255, 0.5) inset;
+  cursor: pointer;
+  animation: fadeIn 0.6s ease-out backwards;
+}
+
+.student-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 6px;
+  background: var(--primary-gradient);
+  transform: scaleX(0);
+  transition: transform var(--transition-medium);
+  transform-origin: left;
+}
+
+.student-card:hover::before {
+  transform: scaleX(1);
+}
+
+.student-card:hover {
+  transform: translateY(-12px) rotateX(5deg) rotateY(2deg);
+  box-shadow: 
+    0 25px 60px rgba(102, 126, 234, 0.3),
+    0 0 0 1px rgba(255, 255, 255, 0.8) inset;
+}
+
+/* Avatar de l'étudiant */
+.student-avatar {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  margin: 0 auto var(--spacing-md);
+  position: relative;
+  background: var(--primary-gradient);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  font-weight: 700;
+  color: white;
+  box-shadow: 
+    0 10px 30px rgba(102, 126, 234, 0.4),
+    0 0 0 4px rgba(255, 255, 255, 0.9),
+    0 0 0 6px rgba(102, 126, 234, 0.2);
+  transition: all var(--transition-medium);
+  transform-style: preserve-3d;
+}
+
+.student-avatar::before {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: var(--primary-gradient);
+  filter: blur(20px);
+  opacity: 0;
+  transition: opacity var(--transition-medium);
+  z-index: -1;
+}
+
+.student-card:hover .student-avatar {
+  transform: scale(1.1) translateZ(20px);
+  box-shadow: 
+    0 15px 40px rgba(102, 126, 234, 0.5),
+    0 0 0 4px rgba(255, 255, 255, 1),
+    0 0 0 8px rgba(102, 126, 234, 0.3);
+}
+
+.student-card:hover .student-avatar::before {
+  opacity: 1;
+}
+
+.student-avatar img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+
+/* Informations de l'étudiant */
+.student-info {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.student-name {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: var(--spacing-xs);
+  background: var(--primary-gradient);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  transition: all var(--transition-medium);
+}
+
+.student-card:hover .student-name {
+  transform: translateZ(10px);
+}
+
+.student-email {
+  font-size: 0.95rem;
+  color: var(--text-secondary);
+  margin-bottom: var(--spacing-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+}
+
+.student-email::before {
+  content: '📧';
+  font-size: 1.1rem;
+}
+
+.student-age {
+  display: inline-block;
+  padding: 6px 16px;
+  background: var(--success-gradient);
+  color: white;
+  border-radius: 20px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: var(--spacing-md);
+  box-shadow: 0 4px 12px rgba(79, 172, 254, 0.3);
+  transition: all var(--transition-medium);
+}
+
+.student-card:hover .student-age {
+  transform: translateZ(15px) scale(1.05);
+  box-shadow: 0 6px 18px rgba(79, 172, 254, 0.4);
+}
+
+/* Actions */
+.student-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+  margin-top: var(--spacing-md);
+  justify-content: center;
+}
+
+.action-btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition-medium);
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  max-width: 150px;
+}
+
+.btn-view {
+  background: var(--primary-gradient);
+  color: white;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-edit {
+  background: var(--success-gradient);
+  color: white;
+  box-shadow: 0 4px 15px rgba(79, 172, 254, 0.3);
+}
+
+.btn-delete {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%);
+  color: white;
+  box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+}
+
+.action-btn::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.5s, height 0.5s;
+}
+
+.action-btn:hover::before {
+  width: 300px;
+  height: 300px;
+}
+
+.action-btn:hover {
+  transform: translateY(-3px) translateZ(10px) scale(1.05);
+  box-shadow: 0 8px 25px rgba(102, 126, 234, 0.4);
+}
+
+.action-btn:active {
+  transform: translateY(-1px) scale(1);
+}
+
+/* Badge de statut */
+.student-status {
+  position: absolute;
+  top: var(--spacing-md);
+  right: var(--spacing-md);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--success-color);
+  box-shadow: 
+    0 0 0 3px rgba(255, 255, 255, 0.9),
+    0 0 10px var(--success-color);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* Effets de particules */
+.student-card::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 300%;
+  height: 300%;
+  background: radial-gradient(circle, transparent 0%, transparent 40%, rgba(102, 126, 234, 0.03) 100%);
+  transform: translate(-50%, -50%) scale(0);
+  transition: transform var(--transition-slow);
+  pointer-events: none;
+}
+
+.student-card:hover::after {
+  transform: translate(-50%, -50%) scale(1);
+}
+
+/* Animation d'entrée progressive */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px) rotateX(-10deg);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) rotateX(0);
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .student-card {
+    padding: var(--spacing-md);
+  }
+  
+  .student-avatar {
+    width: 100px;
+    height: 100px;
+    font-size: 2.5rem;
+  }
+  
+  .student-name {
+    font-size: 1.3rem;
+  }
+  
+  .student-actions {
+    flex-direction: column;
+  }
+  
+  .action-btn {
+    max-width: 100%;
+  }
+}

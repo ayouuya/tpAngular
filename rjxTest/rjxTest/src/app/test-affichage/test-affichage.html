@@ -1,0 +1,149 @@
+<div class="container" [ngClass]="{
+  'theme-masculin': themeActuel === 'masculin',
+  'theme-feminin': themeActuel === 'feminin'
+}">
+  
+  <!-- ========== EN-TÊTE ========== -->
+  <div class="header">
+    <h1 class="title">
+      <span class="icon-title">🔍</span>
+      Analyse de Prénoms
+      <span class="subtitle">Powered by Genderize.io API</span>
+    </h1>
+  </div>
+
+  <!-- ========== FORMULAIRE DE RECHERCHE ========== -->
+  <div class="search-card">
+    <div class="search-wrapper">
+      <h2>Entrez un prénom</h2>
+      
+      <div class="input-container">
+        <span class="search-icon">✨</span>
+        <input 
+          type="text"
+          id="prenom"
+          [(ngModel)]="prenom"
+          (input)="onPrenomChange()"
+          placeholder="Entrez un prénom (ex: Aya, Mohamed, Marie...)"
+          class="search-input input-prenom"
+          [class.loading]="chargementAPI"
+        />
+        <span *ngIf="chargementAPI" class="spinner"></span>
+      </div>
+
+      <p class="helper-text">
+        💡 Tapez un prénom et attendez 1 seconde pour voir les résultats automatiquement
+      </p>
+    </div>
+
+    <!-- Message d'erreur -->
+    <div *ngIf="messageErreur" class="error-message">
+      ⚠️ {{ messageErreur }}
+    </div>
+  </div>
+
+
+
+
+  <!-- ========== CARTE DES RÉSULTATS ========== -->
+  <div *ngIf="afficherResultats && resultatActuel" class="result-card">
+    
+    <!-- En-tête du résultat -->
+    <div class="result-header">
+      <h2 style="color: black" class="result-title">
+        {{ getIconeGenre(resultatActuel.genre) }}
+        Résultats pourr "{{ resultatActuel.prenom }}"
+      </h2>
+    </div>
+
+    <!-- Grille de statistiques -->
+    <div class="stats-grid">
+      <!-- Genre -->
+      <div class="stat-box" [style.border-color]="getCouleurGenre(resultatActuel.genre)">
+        <div class="stat-icon" [style.color]="getCouleurGenre(resultatActuel.genre)">
+          {{ getIconeGenre(resultatActuel.genre) }}
+        </div>
+        <div class="stat-content">
+          <div class="stat-label">Genre</div>
+          <div class="stat-value" [style.color]="getCouleurGenre(resultatActuel.genre)">
+            {{ resultatActuel.genre | titlecase }}
+          </div>
+        </div>
+      </div>
+
+      <!-- Probabilité -->
+      <div class="stat-box">
+        <div class="stat-icon">📊</div>
+        <div class="stat-content">
+          <div class="stat-label">Probabilité</div>
+          <div class="stat-value">{{ resultatActuel.probabilite }}%</div>
+        </div>
+      </div>
+
+      <!-- Échantillons -->
+      <div class="stat-box">
+        <div class="stat-icon">👥</div>
+        <div class="stat-content">
+          <div class="stat-label">Échantillons</div>
+          <div style="color: black" class="stat-value">{{ resultatActuel.count | number }}</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Barre de progression -->
+    <div class="progress-section">
+      <div class="progress-header">
+        <span>Précision de la prédiction</span>
+        <span class="progress-percent">{{ resultatActuel.probabilite }}%</span>
+      </div>
+      <div class="progress-bar-container">
+        <div 
+          class="progress-bar-fill"
+          [style.width.%]="resultatActuel.probabilite"
+          [style.background]="getCouleurGenre(resultatActuel.genre)"
+        ></div>
+      </div>
+      <div class="progress-footer">
+        <span class="progress-info">
+          Basé sur {{ resultatActuel.count | number }} personnes dans la base de données
+        </span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== HISTORIQUE DES RECHERCHES ========== -->
+  <div *ngIf="historique.length > 0" class="history-card">
+    <h3 class="history-title">
+      📜 Historique des Recherches
+    </h3>
+    
+    <div class="history-grid">
+      <div 
+        *ngFor="let item of historique"
+        class="history-item"
+        (click)="selectionnerHistorique(item)"
+        [style.border-left-color]="getCouleurGenre(item.genre)"
+      >
+        <div class="history-icon">{{ getIconeGenre(item.genre) }}</div>
+        <div class="history-content">
+          <div class="history-name">{{ item.prenom }}</div>
+          <div class="history-info">
+            {{ item.genre | titlecase }} · {{ item.probabilite }}%
+          </div>
+        </div>
+        <div class="history-badge" [style.background]="getCouleurGenre(item.genre)">
+          {{ item.probabilite }}%
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== ACTIONS ========== -->
+  <div *ngIf="historique.length > 0" class="actions">
+    <button class="btn-reset" (click)="reinitialiser()">
+      <span class="btn-icon">🔄</span>
+      Réinitialiser l'historique
+    </button>
+  </div>
+
+</div>

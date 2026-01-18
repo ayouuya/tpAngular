@@ -1,0 +1,57 @@
+<div class="manager-container">
+  <!-- En-tête du gestionnaire -->
+  <div class="manager-header">
+    <div class="header-content">
+      <div class="manager-title-section">
+        <h1 class="manager-title">Tableau de Bord</h1>
+        <p class="manager-description">Gérez vos étudiants efficacement</p>
+      </div>
+      <div class="quick-actions">
+        <button class="quick-action-btn" (click)="showForm = !showForm">
+          <span class="action-icon">{{ showForm ? '✖️' : '➕' }}</span>
+          <span>{{ showForm ? 'Fermer' : 'Ajouter' }}</span>
+        </button>
+        <button class="quick-action-btn">
+          <span class="action-icon">📊</span>
+          <span>Statistiques</span>
+        </button>
+        <button class="quick-action-btn">
+          <span class="action-icon">📥</span>
+          <span>Exporter</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Composant de statistiques -->
+  <app-stats [stats]="studentStats"></app-stats>
+
+  <!-- Formulaire d'ajout (conditionnel) -->
+  <app-student-form 
+    *ngIf="showForm"
+    (studentAdded)="onStudentAdded($event)">
+  </app-student-form>
+
+  <!-- Barre de recherche -->
+  <app-search-bar (searchChanged)="onSearchChanged($event)"></app-search-bar>
+
+  <!-- Contenu principal -->
+  <div class="manager-content">
+    <app-student-list
+      [students]="filteredStudents"
+      [selectedStudentId]="selectedStudentId"
+      (studentSelected)="onStudentSelected($event)"
+      (studentDeleted)="onStudentDeleted($event)">
+    </app-student-list>
+  </div>
+
+  <!-- Détails de l'étudiant sélectionné -->
+  <app-student-detail [student]="selectedStudent"></app-student-detail>
+
+  <!-- Compteur -->
+  <div class="manager-footer" *ngIf="students.length > 0">
+    <p style="text-align: center; color: white; font-weight: 600; margin-top: 20px;">
+      Total étudiants affichés : {{ filteredStudents.length }} / {{ students.length }}
+    </p>
+  </div>
+</div>

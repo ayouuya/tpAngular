@@ -1,0 +1,68 @@
+<div class="form-container">
+  <div class="form-card">
+    <!-- En-tête du formulaire -->
+    <div class="form-header">
+      <div class="form-icon">✏️</div>
+      <h2 class="form-title">Ajouter un Étudiant</h2>
+      <p class="form-subtitle">Remplissez les informations ci-dessous</p>
+    </div>
+
+    <!-- Barre de progression -->
+    <div class="form-progress">
+      <div class="progress-bar" [style.width.%]="getProgressPercentage()"></div>
+    </div>
+
+    <!-- Formulaire -->
+    <form class="student-form" (submit)="onSubmit(); $event.preventDefault()">
+      <!-- Nom -->
+      <div class="form-group">
+        <label class="form-label required">Nom Complet</label>
+        <input 
+          type="text" 
+          class="form-input" 
+          placeholder="Entrez le nom complet"
+          [(ngModel)]="newStudent.name"
+          name="name"
+          required
+        >
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label class="form-label required">Email</label>
+        <div class="input-with-icon">
+          <input 
+            type="email" 
+            class="form-input" 
+            placeholder="exemple@email.com"
+            [(ngModel)]="newStudent.email"
+            name="email"
+            required
+          >
+          <span class="input-icon">📧</span>
+        </div>
+      </div>
+
+      <!-- Niveau d'études -->
+      <div class="form-group">
+        <label class="form-label">Niveau d'Études</label>
+        <select class="form-input" [(ngModel)]="newStudent.promo" name="promo">
+          <option value="3A">3ème année</option>
+          <option value="4A">4ème année</option>
+          <option value="Licence">Licence</option>
+          <option value="Master">Master</option>
+        </select>
+      </div>
+
+      <!-- Actions -->
+      <div class="form-actions">
+        <button type="submit" class="form-btn btn-submit">
+          Ajouter l'Étudiant
+        </button>
+        <button type="button" class="form-btn btn-reset" (click)="resetForm()">
+          Réinitialiser
+        </button>
+      </div>
+    </form>
+  </div>
+</div>

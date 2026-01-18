@@ -1,0 +1,25 @@
+<div class="search-container">
+  <div class="search-wrapper">
+    <div class="search-input-container">
+      <!-- Icône de recherche -->
+      <span class="search-icon">🔍</span>
+      
+      <!-- Input de recherche -->
+      <input 
+        type="text" 
+        class="search-input" 
+        placeholder="Rechercher un étudiant par nom, email..."
+        [(ngModel)]="searchQuery"
+        (input)="onSearchChange()"
+      >
+      
+      <!-- Bouton de suppression -->
+      <button class="clear-btn" (click)="clearSearch()" *ngIf="searchQuery">✕</button>
+    </div>
+  </div>
+
+  <!-- Compteur de résultats -->
+  <div class="search-results-count" *ngIf="searchQuery">
+    Recherche : "<strong>{{ searchQuery }}</strong>"
+  </div>
+</div>

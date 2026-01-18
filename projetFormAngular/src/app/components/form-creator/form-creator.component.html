@@ -1,0 +1,111 @@
+<div class="creator-container">
+  <header class="creator-header">
+    <h1>✏️ Créer un nouveau formulaire</h1>
+  </header>
+
+  <!-- Informations du formulaire -->
+  <section class="form-info">
+    <h2>Informations générales</h2>
+    
+    <div class="form-group">
+      <label>Titre du formulaire *</label>
+      <input 
+        type="text" 
+        [(ngModel)]="formTitle" 
+        placeholder="Ex: Formulaire de contact"
+        class="input-field"
+      >
+    </div>
+
+    <div class="form-group">
+      <label>Description</label>
+      <textarea 
+        [(ngModel)]="formDescription" 
+        placeholder="Décrivez l'objectif de ce formulaire..."
+        class="input-field"
+        rows="3"
+      ></textarea>
+    </div>
+  </section>
+
+  <!-- Créer un nouveau champ -->
+  <section class="field-creator">
+    <h2>Ajouter un champ</h2>
+
+    <div class="form-group">
+      <label>Label du champ *</label>
+      <input 
+        type="text" 
+        [(ngModel)]="newField.label" 
+        placeholder="Ex: Nom, Email, Message..."
+        class="input-field"
+      >
+    </div>
+
+    <div class="form-row">
+      <div class="form-group">
+        <label>Type de champ</label>
+        <select [(ngModel)]="newField.type" class="input-field">
+          <option value="text">Texte court</option>
+          <option value="email">Email</option>
+          <option value="date">Date</option>
+          <option value="textarea">Texte long</option>
+          <option value="select">Liste déroulante</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label>
+          <input type="checkbox" [(ngModel)]="newField.required">
+          Champ obligatoire
+        </label>
+      </div>
+    </div>
+
+    <!-- Options pour le type 'select' -->
+    <div *ngIf="newField.type === 'select'" class="options-section">
+      <label>Options de la liste</label>
+      <div class="option-input">
+        <input 
+          type="text" 
+          [(ngModel)]="newOption" 
+          placeholder="Entrez une option"
+          class="input-field"
+          (keyup.enter)="addOption()"
+        >
+        <button class="btn-secondary" (click)="addOption()">Ajouter</button>
+      </div>
+      
+      <ul *ngIf="newField.options && newField.options.length > 0" class="options-list">
+        <li *ngFor="let option of newField.options; let i = index">
+          {{ option }}
+          <button class="btn-remove" (click)="removeOption(i)">✕</button>
+        </li>
+      </ul>
+    </div>
+
+    <button class="btn-add-field" (click)="addField()">
+      ➕ Ajouter ce champ au formulaire
+    </button>
+  </section>
+
+  <!-- Liste des champs ajoutés -->
+  <section class="fields-list" *ngIf="fields.length > 0">
+    <h2>Champs du formulaire ({{ fields.length }})</h2>
+    
+    <div *ngFor="let field of fields; let i = index" class="field-item">
+      <div class="field-info">
+        <strong>{{ field.label }}</strong>
+        <span class="field-type">{{ field.type }}</span>
+        <span *ngIf="field.required" class="field-required">obligatoire</span>
+      </div>
+      <button class="btn-danger-small" (click)="removeField(i)">🗑️</button>
+    </div>
+  </section>
+
+  <!-- Actions finales -->
+  <section class="form-actions">
+    <button class="btn-cancel" (click)="cancel()">Annuler</button>
+    <button class="btn-save" (click)="saveForm()">💾 Sauvegarder le formulaire</button>
+  </section>
+</div>
